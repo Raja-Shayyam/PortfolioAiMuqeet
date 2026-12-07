@@ -27,10 +27,10 @@ const HomeSection = () => {
       {/* Ambient Glows */}
       <Box
         sx={{
-          position: "absolute",
+          position: "fixed",
           top: "-10%",
           left: "-5%",
-          width: 500,
+          width: 400,
           height: 500,
           bgcolor: "#4647d3",
           borderRadius: "50%",
@@ -42,6 +42,7 @@ const HomeSection = () => {
       <Box
         sx={{
           position: "absolute",
+          // position: "fixed",
           bottom: "-10%",
           right: "-5%",
           width: 600,
@@ -61,7 +62,7 @@ const HomeSection = () => {
           <Col lg={7} className="text-center text-lg-start">
             <Box sx={{ zIndex: 10 }}>
               <Chip
-                label="Available for new projects"
+                label="Open to Web3 internships & collaborations"
                 icon={
                   <Box
                     sx={{
@@ -129,8 +130,7 @@ const HomeSection = () => {
                   mb: 5,
                 }}
               >
-                I build scalable web apps, smart contracts, and AI-powered solutions that
-                transform complex logic into fluid digital experiences.
+                I build full-stack applications and smart-contract systems, while exploring AI products and browser tools that solve practical problems.
               </Typography>
 
               <Stack
@@ -188,8 +188,8 @@ const HomeSection = () => {
                 {[
                   { icon: Token, label: "Ethereum" },
                   { icon: Javascript, label: "TypeScript" },
-                  { icon: Psychology, label: "OpenAI" },
-                  { icon: Storage, label: "PostgreSQL" },
+                  { icon: Psychology, label: "Hardhat" },
+                  { icon: Storage, label: "MongoDB" },
                 ].map((item, idx) => (
                   <Stack key={idx} direction="row" spacing={1}
                     sx={{
@@ -385,7 +385,7 @@ const HomeSection = () => {
                         letterSpacing="-0.02em"
                         color="#595c5e"
                       >
-                        GENERATE SMART CONTRACT
+                        BUILD • TEST • SHIP
                       </Typography>
                     </Paper>
                   </Box>
@@ -423,10 +423,10 @@ const HomeSection = () => {
                   letterSpacing="-0.02em"
                   gutterBottom
                 >
-                  50+ Projects Shipped
+                  28+ GitHub Repositories
                 </Typography>
                 <Typography variant="body2" color="#595c5e">
-                  From high-frequency trading bots to sleek consumer SaaS platforms.
+                  A growing body of work across MERN, Solidity, C++, browser extensions, and AI experiments.
                 </Typography>
               </Box>
             </Paper>

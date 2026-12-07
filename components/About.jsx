@@ -71,9 +71,9 @@ const AboutSection = () => {
                 <Box component="span" sx={{ fontWeight: '600', color: "#2c2f31" }} >
                   Computer Science student
                 </Box>{" "}
-                and developer dedicated to the art of building fluid digital experiences.
-                My journey bridges the gap between complex logic and ethereal design,
-                specializing in{" "}
+                and developer focused on turning ideas into working systems.
+                My journey started with C++ and grew through full-stack development into Web3,
+                with hands-on work across{" "}
                 <Box component="span" sx={{ fontWeight: '700', color: "#4647d3" }}>
                   Full-stack systems
                 </Box>
@@ -147,9 +147,17 @@ const AboutSection = () => {
                     }}
                   >
                     <Avatar
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFvIrIj_tqhu0F9Hem_RUSBpGl-gqsSO7XuXGSk-DSPw-jlrYPauaAmlP4jfGlXAcAB4Z3DmCi9J1pqZS_06UMrAeOWfENTrwXI0iAYo5nH0-7nYzUiDle9IiJARDZ45Cdy3WKxlocqUTJV2KFvjShif3rKM349ef658zfzbqTBdcNIwN4DMjvX_bz9cgu_de98Quuf7iV1843yGombcOhMm6XehcbRsEEfDWS8f4HwhAaTSc5KFJXVac8d17YkNEkwuP4Scqrc8A"
+                      src="/aboutMypic.png"
                       alt="Raja Muqeet"
-                      sx={{ width: 96, height: 96 }}
+                      sx={{
+                        width: 120,
+                        height: 120,
+
+                        "& img": {
+                          objectFit: "cover",
+                          objectPosition: "center top",
+                        },
+                      }}
                     />
                     <Box>
                       <Typography
@@ -203,8 +211,7 @@ const AboutSection = () => {
                         Full-stack mastery
                       </Typography>
                       <Typography variant="body2" sx={{ color: "#595c5e", lineHeight: '1.6' }}>
-                        Scalable architectures built with React, Node, and advanced Cloud
-                        Infrastructure.
+                        Full-stack applications built with React, Node.js, Express, MongoDB, REST APIs, and authentication workflows.
                       </Typography>
                     </Paper>
                   </Col>
@@ -241,10 +248,10 @@ const AboutSection = () => {
                         fontFamily="Plus Jakarta Sans, Lato, sans-serif"
                         mb={0.5}
                       >
-                        AI Agents
+                        AI Product Experiments
                       </Typography>
                       <Typography variant="caption" color="#595c5e">
-                        Intelligent LLM chatbots and automated workflow agents.
+                        Exploring AI-powered products, verification ideas, content tools, and multimodal browser experiences.
                       </Typography>
                     </Paper>
                   </Col>
@@ -270,15 +277,15 @@ const AboutSection = () => {
             spacing={{ xs: 4, md: 0 }}
           >
             {[
-              { value: "3+", label: "Years of Dev", color: "#4647d3" },
-              { value: "12+", label: "Chain Projects", color: "#8126cf" },
-              { value: "24/7", label: "AI Support", color: "#53ddfc" },
-              { value: "50+", label: "Clean Repos", color: "#2c2f31" },
+              { value: "28+", label: "GitHub Repos", color: "#4647d3" },
+              { value: "3+", label: "Web3 Builds", color: "#8126cf" },
+              { value: "5+", label: "Tech Domains", color: "#53ddfc" },
+              { value: "2026", label: "Building Forward", color: "#2c2f31" },
             ].map((stat, idx) => (
               <Box key={idx} sx={{ textAlign: "center" }}>
                 <Typography
                   variant="h2"
-                  className="stat-value"
+                  className="stat-reveal"
                   sx={{ color: stat.color, mb: 1 }}
                 >
                   {stat.value}

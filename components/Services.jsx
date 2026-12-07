@@ -181,7 +181,7 @@ const ServicesSection = () => {
             </Paper>
           </Col>
 
-          {/* Card 2: AI Chatbot Development */}
+          {/* Card 2: AI Product Integration */}
           <Col lg={6}>
             <Paper
               className="glass-card hover-scale"
@@ -239,16 +239,16 @@ const ServicesSection = () => {
                   fontFamily: "Plus Jakarta Sans, Lato, sans-serif",
                   letterSpacing: "-0.02em"
                 }}>
-                  AI Chatbot Development
+                  AI Product Integration
                 </Typography>
                 <Typography variant="body2" sx={{
                   color: "#595c5e",
                   lineHeight: '1.6'
                 }}>
-                  Integrating LLMs and conversational intelligence into your workflow for seamless automation.
+                  Exploring AI-assisted workflows, content products, verification tools, and application integrations.
                 </Typography>
                 <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
-                  {["OpenAI", "LangChain", "Python"].map((tech) => (
+                  {["AI APIs", "JavaScript", "Product Workflows"].map((tech) => (
                     <Chip
                       key={tech}
                       label={tech}

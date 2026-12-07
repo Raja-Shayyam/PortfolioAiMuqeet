@@ -77,7 +77,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .mesh-gradient {
-  background-image: 
+  background-image:
     radial-gradient(at 0% 0%, rgba(70, 71, 211, 0.15) 0px, transparent 50%),
     radial-gradient(at 100% 0%, rgba(129, 38, 207, 0.15) 0px, transparent 50%),
     radial-gradient(at 100% 100%, rgba(83, 221, 252, 0.15) 0px, transparent 50%),
@@ -214,4 +214,400 @@ h1, h2, h3, h4, h5, h6 {
 /* ===== Header specific (if needed) ===== */
 .firstletter {
   /* Custom style for header name if needed */
+}
+
+/* =========================================================
+   EXPERIENCE / JOURNEY MOTION SYSTEM
+   ========================================================= */
+
+/* ---------- Generic one-time reveal ---------- */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(32px) scale(0.985);
+  transition:
+    opacity 0.7s ease,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+
+/* ---------- Journey heading ---------- */
+.journey-heading {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.75s ease,
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.journey-heading.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   TIMELINE
+   Real left/right slide animation — no fade.
+   ========================================================= */
+
+.timeline-row {
+  position: relative;
+}
+
+/* Keep the vertical line stable. */
+.timeline-line {
+  overflow: visible;
+}
+
+
+/* ---------- Timeline Card Base ---------- */
+.journey-card {
+  position: relative;
+
+  /*
+    IMPORTANT:
+    Keep opacity visible at all times.
+    Otherwise the movement gets hidden and looks like a fade.
+  */
+  opacity: 1 !important;
+
+  transition:
+    transform 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease !important;
+
+  will-change: transform;
+}
+
+
+/* ---------- LEFT cards ---------- */
+.journey-card-left {
+  /*
+    Start far enough left that the movement is clearly visible.
+  */
+  transform: translate3d(-48vw, 0, 0) scale(0.97) !important;
+}
+
+
+/* ---------- RIGHT cards ---------- */
+.journey-card-right {
+  /*
+    Start far enough right that the movement is clearly visible.
+  */
+  transform: translate3d(48vw, 0, 0) scale(0.97) !important;
+}
+
+
+/* ---------- Active / inside viewport ---------- */
+.journey-card.timeline-active {
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+
+/* ---------- Hover after the card has settled ---------- */
+.journey-card.timeline-active:hover {
+  transform:
+    translate3d(0, -8px, 0)
+    scale(1.012) !important;
+
+  box-shadow:
+    0 26px 60px -18px rgba(45, 51, 55, 0.24),
+    0 0 0 1px rgba(110, 59, 216, 0.07) !important;
+}
+
+
+/* ---------- Soft internal glow ---------- */
+.journey-card::before {
+  content: "";
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  top: -90px;
+  right: -90px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(110, 59, 216, 0.12),
+      transparent 70%
+    );
+
+  opacity: 0;
+  transform: scale(0.72);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.55s ease;
+
+  pointer-events: none;
+}
+
+.journey-card.timeline-active:hover::before {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+
+/* ---------- Timeline Dot ---------- */
+.journey-dot {
+  position: relative;
+
+  opacity: 0.58;
+  transform: scale(0.86);
+
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+
+/*
+  Highlight only the node belonging to the visible card.
+*/
+.timeline-row:has(.journey-card.timeline-active) .journey-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+/* Small pulse around the active node. */
+.timeline-row:has(.journey-card.timeline-active) .journey-dot::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+
+  border-radius: 50%;
+  border: 1px solid currentColor;
+
+  animation: timelineNodePulse 1.5s ease-out infinite;
+}
+
+@keyframes timelineNodePulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.72);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  /*
+    On mobile all cards sit to the right of the vertical line,
+    so a shorter left/right movement is enough.
+  */
+  .journey-card-left {
+    transform: translate3d(-90px, 0, 0) scale(0.98) !important;
+  }
+
+  .journey-card-right {
+    transform: translate3d(90px, 0, 0) scale(0.98) !important;
+  }
+
+  .journey-card.timeline-active {
+    transform: translate3d(0, 0, 0) scale(1) !important;
+  }
+
+  .journey-card.timeline-active:hover {
+    transform:
+      translate3d(0, -4px, 0)
+      scale(1.005) !important;
+  }
+}
+
+/* =========================================================
+   TECHNOLOGY CHIPS
+   ========================================================= */
+
+.tech-chip-animated {
+  opacity: 0;
+  transform: translateY(18px) scale(0.95);
+}
+
+.tech-chip-animated.is-visible {
+  animation: techChipReveal 0.52s ease forwards;
+}
+
+.tech-chip-animated:nth-child(1)  { animation-delay: 0.03s; }
+.tech-chip-animated:nth-child(2)  { animation-delay: 0.07s; }
+.tech-chip-animated:nth-child(3)  { animation-delay: 0.11s; }
+.tech-chip-animated:nth-child(4)  { animation-delay: 0.15s; }
+.tech-chip-animated:nth-child(5)  { animation-delay: 0.19s; }
+.tech-chip-animated:nth-child(6)  { animation-delay: 0.23s; }
+.tech-chip-animated:nth-child(7)  { animation-delay: 0.27s; }
+.tech-chip-animated:nth-child(8)  { animation-delay: 0.31s; }
+.tech-chip-animated:nth-child(9)  { animation-delay: 0.35s; }
+.tech-chip-animated:nth-child(10) { animation-delay: 0.39s; }
+.tech-chip-animated:nth-child(11) { animation-delay: 0.43s; }
+.tech-chip-animated:nth-child(12) { animation-delay: 0.47s; }
+
+@keyframes techChipReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* =========================================================
+   HOME / PROFILE STATS
+   28+ • 3+ • 5+ • 2026
+   ========================================================= */
+
+.stat-reveal {
+  opacity: 0;
+  transform: translateY(-36px) scale(0.94);
+}
+
+.stat-reveal.is-visible {
+  animation: statDrop 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stat-reveal:nth-child(1) { animation-delay: 0.04s; }
+.stat-reveal:nth-child(2) { animation-delay: 0.12s; }
+.stat-reveal:nth-child(3) { animation-delay: 0.20s; }
+.stat-reveal:nth-child(4) { animation-delay: 0.28s; }
+
+@keyframes statDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-36px) scale(0.94);
+    filter: blur(5px);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(4px) scale(1.02);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.stat-number-animated {
+  position: relative;
+  display: inline-block;
+  transition:
+    transform 0.35s ease,
+    text-shadow 0.35s ease;
+}
+
+.stat-reveal:hover .stat-number-animated {
+  transform: translateY(-4px) scale(1.07);
+  text-shadow: 0 10px 28px rgba(110, 59, 216, 0.22);
+}
+
+.stat-number-animated::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4647d3, #8126cf, #53ddfc);
+  transform: translateX(-50%);
+  transition: width 0.35s ease;
+}
+
+.stat-reveal:hover .stat-number-animated::after {
+  width: 70%;
+}
+
+
+/* =========================================================
+   EXPERIENCE BENTO CARDS
+   ========================================================= */
+
+.experience-bento {
+  transition:
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.42s ease;
+}
+
+.experience-bento.is-visible:hover {
+  transform: translateY(-7px) scale(1.008);
+  box-shadow:
+    0 26px 60px -20px rgba(45, 51, 55, 0.24);
+}
+
+.experience-image {
+  transition:
+    transform 7s ease,
+    filter 0.55s ease;
+}
+
+.experience-bento:hover .experience-image {
+  transform: scale(1.07);
+  filter: saturate(1.08);
+}
+
+
+/* =========================================================
+   RESPONSIVE TIMELINE MOTION
+   ========================================================= */
+
+@media (max-width: 767px) {
+  .journey-card-left,
+  .journey-card-right {
+    transform: translateX(-58px) scale(0.97);
+  }
+
+  .journey-card.timeline-active {
+    transform: translateX(0) scale(1);
+  }
+
+  .journey-card.timeline-active:hover {
+    transform: translateX(0) translateY(-4px) scale(1.005);
+  }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .journey-heading,
+  .tech-chip-animated,
+  .stat-reveal,
+  .journey-card,
+  .journey-card-left,
+  .journey-card-right,
+  .journey-card.timeline-active {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+  }
+
+  .timeline-row:has(.journey-card.timeline-active) .journey-dot::after {
+    animation: none !important;
+  }
 }

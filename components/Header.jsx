@@ -9,10 +9,19 @@ import { NavLink } from "react-router-dom";
 import { useScrollSpy } from '../customHooks/trackSection.jsx';
 import '../Css/header.css'
 
+const SECTION_IDS = [
+  'Home',
+  'About',
+  'Journey',
+  'Skills',
+  'Projects',
+  'Services',
+  'Contact'
+];
+
 export const Header = () => {
 
-  const sectionIds = ['Home', 'About', 'Journey', 'Skills', 'Projects', 'Services', 'Contact'];
-  const activeSection = useScrollSpy(sectionIds);
+  const activeSection = useScrollSpy(SECTION_IDS);
 
   const handleNavClick = (id) => {
     const element = document.getElementById(id);
@@ -39,7 +48,9 @@ export const Header = () => {
       }}
     >
       <Container fluid>
-        <Row className="align-items-center">
+        <Row className="align-items-center justify-content-sm-around justify-content-around">
+          {/* if want to do with mui using me this  */}
+          {/* <Grid container alignItems="center" justifyContent={{ xs: 'center', sm: 'space-around' }}> */}
           <Col
             xs={6}
             md={4}
@@ -77,26 +88,39 @@ export const Header = () => {
             <Stack direction="row" spacing={4} sx={{
               justifyContent: "center"
             }}>
-              {sectionIds.map(
+              {SECTION_IDS.map(
                 (item) => (
                   <Typography
                     key={item}
                     role='button'
                     variant="body2"
                     sx={{
-                      // fontWeight: item === "Home" ? 700 : 500,
-                      // borderBottom: item === "Home" ? "2px solid" : "none",
-                      // color: item === "Home" ? "#4647d3" : "#595c5e",
                       fontWeight: activeSection === item ? 700 : 500,
                       color: activeSection === item ? '#4647d3' : '#595c5e',
-                      fontSize: activeSection === item ? '1em' : '',
-                      borderBottom: activeSection === item ? '2px solid' : 'none',
-                      borderColor: "rgba(70, 71, 211, 0.3)",
-                      // cursor: "pointer",
-                      transition: "all 0.2s",
+
+                      borderBottom:
+                        activeSection === item ? '2px solid' : '2px solid transparent',
+
+                      borderColor:
+                        activeSection === item
+                          ? 'rgba(70, 71, 211, 0.5)'
+                          : 'transparent',
+
+                      transition: 'all 0.2s ease',
                       pb: 0.5,
-                      fontFamily: "Plus Jakarta Sans, Lato, sans-serif",
-                      "&:hover": { transform: "scale(1.1)", color: "#2c2f31" },
+
+                      fontFamily: 'Plus Jakarta Sans, Lato, sans-serif',
+
+                      fontSize: {
+                        xs: '0.3em',
+                        sm: '0.6em',
+                        lg: '1em',
+                      },
+
+                      '&:hover': {
+                        transform: 'scale(1.1)',
+                        color: '#2c2f31',
+                      },
                     }}
 
                     onClick={

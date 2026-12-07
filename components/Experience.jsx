@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import {
   Box,
@@ -6,14 +6,9 @@ import {
   Paper,
   Chip,
   Stack,
-  Avatar,
 } from "@mui/material";
 import {
-  RocketLaunch,
   // Contract,
-  HowToVote,
-  Calculate,
-  School,
   Verified,
   Analytics,
   Code,
@@ -28,20 +23,209 @@ import {
 import LinkIcon from '@mui/icons-material/Link';
 
 const ExperienceSection = () => {
+useEffect(() => {
+    // ============================================
+    // ONE-TIME REVEAL ELEMENTS
+    // ============================================
+    const revealElements = document.querySelectorAll(
+      ".reveal-on-scroll, .journey-heading, .tech-chip-animated, .stat-reveal"
+    );
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+
+            // Headings, chips and stats animate only once.
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -60px 0px",
+      }
+    );
+
+    revealElements.forEach((element) => {
+      revealObserver.observe(element);
+    });
+
+    // ============================================
+    // JOURNEY TIMELINE CARDS
+    // ============================================
+    const journeyCards = document.querySelectorAll(".journey-card");
+
+    const journeyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("timeline-active");
+            journeyObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        // Trigger as soon as a small part of the card enters the viewport.
+        threshold: 0.08,
+        rootMargin: "-5% 0px -10% 0px",
+      }
+    );
+
+    journeyCards.forEach((card) => {
+      journeyObserver.observe(card);
+    });
+
+    return () => {
+      revealObserver.disconnect();
+      journeyObserver.disconnect();
+    };
+  }, []);
+
   // Technology skills data
   const techStack = [
-    { name: "Web3", icon: <AccountTree />, color: "#6e3bd8" },
-    // { name: "Smart Contracts", icon: <Contract />, color: "#a53173" },
-    { name: "Smart Contracts", icon: <LinkIcon />, color: "#a53173" },
-    { name: "Git/GitHub", icon: <GitHub />, color: "#2d3337" },
-    { name: "MERN", icon: <Code />, color: "#006b60" },
-    { name: "Node.js", icon: <Storage />, color: "#6e3bd8" },
-    { name: "REST API", icon: <Api />, color: "#a53173" },
-    { name: "JavaScript", icon: <Code />, color: 'yellow' },
-    { name: "HTML", icon: <Html />, color: "#006b60" },
-    { name: "Assembly Language", icon: <Memory />, color: "#2d3337" },
-    { name: "Semantic HTML", icon: <Web />, color: "#230a1883" },
     { name: "C++", icon: <Code />, color: "#d83b48" },
+    { name: "HTML/CSS", icon: <Html />, color: "#006b60" },
+    { name: "JavaScript", icon: <Code />, color: "#b59b00" },
+    { name: "REST APIs", icon: <Api />, color: "#a53173" },
+    { name: "SQL", icon: <Storage />, color: "#2d3337" },
+    { name: "React", icon: <Web />, color: "#4647d3" },
+    { name: "MERN", icon: <Code />, color: "#006b60" },
+    { name: "Blockchain", icon: <AccountTree />, color: "#6e3bd8" },
+    { name: "Solidity", icon: <LinkIcon />, color: "#a53173" },
+    { name: "Hardhat", icon: <Memory />, color: "#2d3337" },
+    { name: "Git/GitHub", icon: <GitHub />, color: "#2d3337" },
+    { name: "TypeScript", icon: <Web />, color: "#230a1883" },
+  ];
+
+  const journeySteps = [
+    {
+      stage: "01 • PROGRAMMING FOUNDATIONS",
+      title: "C++ — Learning How to Think",
+      description:
+        "Started with programming fundamentals, logic building, functions, arrays, OOP, debugging, and problem decomposition through hands-on C++ work.",
+      details: [
+        ["Early Projects", "Guess The Number, Tic-Tac-Toe, Snake, Rock Paper Scissors, and small game experiments."],
+        ["Applied OOP", "Moved into ATM, hospital, bookshop, museum, and other management-style systems."],
+      ],
+      tags: ["C++", "OOP", "Logic Building", "Problem Solving"],
+      color: "#d83b48",
+      icon: <Code fontSize="small" />,
+      watermark: <Code />,
+    },
+    {
+      stage: "02 • WEB FOUNDATIONS",
+      title: "HTML & CSS — Moving to the Web",
+      description:
+        "Learned how browser interfaces are structured and styled, then began turning programming logic into visual, responsive web experiences.",
+      details: [
+        ["HTML", "Semantic page structure, forms, reusable sections, and content organization."],
+        ["CSS", "Responsive layouts, styling, animations, visual hierarchy, and UI experimentation."],
+      ],
+      tags: ["HTML5", "CSS3", "Responsive Design", "UI"],
+      color: "#006b60",
+      icon: <Html fontSize="small" />,
+      watermark: <Html />,
+    },
+    {
+      stage: "03 • EARLY EXPLORATION",
+      title: "First Exposure to Blockchain",
+      description:
+        "Began understanding blockchain fundamentals alongside web development: blocks, transactions, decentralization, consensus, wallets, Ethereum, and why trust can be moved into software.",
+      details: [
+        ["Concepts", "Blockchain vs databases, nodes, transactions, consensus, PoW/PoS, EVM, and public/private networks."],
+        ["Direction", "This early exploration later became a deeper Solidity and dApp development focus."],
+      ],
+      tags: ["Blockchain", "Ethereum", "EVM", "Web3 Fundamentals"],
+      color: "#6e3bd8",
+      icon: <AccountTree fontSize="small" />,
+      watermark: <AccountTree />,
+    },
+    {
+      stage: "04 • JAVASCRIPT + EXPERIMENTATION",
+      title: "JavaScript, APIs & AI Experiments",
+      description:
+        "Used JavaScript to make interfaces interactive, consume APIs, and experiment with chat applications and early AI-powered ideas while continuing small projects in parallel.",
+      details: [
+        ["JavaScript", "DOM manipulation, events, async/await, application logic, and reusable functions."],
+        ["APIs & AI", "Weather/API projects, chat applications, document/AI experiments, and learning how external services connect to applications."],
+      ],
+      tags: ["JavaScript", "REST APIs", "Async/Await", "AI Experiments"],
+      color: "#b59b00",
+      icon: <Api fontSize="small" />,
+      watermark: <Api />,
+    },
+    {
+      stage: "05 • DATA LAYER",
+      title: "SQL & Database Thinking",
+      description:
+        "Learned relational data modeling and SQL while building academic and application-oriented database work, giving me a stronger understanding of how application data should be structured.",
+      details: [
+        ["SQL", "Queries, JOINs, relationships, CRUD operations, and relational thinking."],
+        ["Database Design", "Schemas, normalization, ER diagrams, and connecting application requirements to stored data."],
+      ],
+      tags: ["SQL", "MySQL", "Database Design", "CRUD"],
+      color: "#2d3337",
+      icon: <Storage fontSize="small" />,
+      watermark: <Storage />,
+    },
+    {
+      stage: "06 • MODERN FRONTEND",
+      title: "React — Component-Based Development",
+      description:
+        "Moved from direct DOM manipulation to reusable React components, routing, state-driven interfaces, API integration, and more structured frontend applications.",
+      details: [
+        ["Frontend Architecture", "Reusable components, props, state, routing, and application-level UI structure."],
+        ["UI Work", "Bootstrap, Material UI, GSAP, Framer Motion, and responsive frontend experimentation."],
+      ],
+      tags: ["React", "Vite", "Bootstrap", "Material UI"],
+      color: "#4647d3",
+      icon: <Web fontSize="small" />,
+      watermark: <Web />,
+    },
+    {
+      stage: "07 • FULL-STACK DEVELOPMENT",
+      title: "MERN — Connecting the Whole Application",
+      description:
+        "Combined React with Node.js, Express, and MongoDB to build end-to-end applications with authentication, APIs, databases, real product workflows, and internship work.",
+      details: [
+        ["Backend", "Node.js, Express, REST APIs, JWT authentication, validation, and server-side application logic."],
+        ["Projects", "BUY-ZAR, authentication systems, notes/chat applications, and internship-related full-stack work."],
+      ],
+      tags: ["MongoDB", "Express", "React", "Node.js", "JWT"],
+      color: "#a53173",
+      icon: <Storage fontSize="small" />,
+      watermark: <Code />,
+    },
+    {
+      stage: "08 • SMART CONTRACT DEVELOPMENT",
+      title: "Solidity — From Learning Blockchain to Building It",
+      description:
+        "Moved from blockchain concepts into Solidity and smart-contract implementation, learning contract state, functions, mappings, events, permissions, gas, testing, and Ethereum development workflows.",
+      details: [
+        ["Smart Contracts", "Registry, voting, NFT, marketplace, escrow, and related contract patterns."],
+        ["Tooling", "Hardhat, ethers.js, OpenZeppelin, ABIs, local testing, deployment, and transaction flows."],
+      ],
+      tags: ["Solidity", "Hardhat", "ethers.js", "OpenZeppelin"],
+      color: "#6e3bd8",
+      icon: <LinkIcon fontSize="small" />,
+      watermark: <LinkIcon />,
+    },
+    {
+      stage: "09 • DAPP & WEB3 BUILDING",
+      title: "dApps — Building Larger Web3 Products",
+      description:
+        "Now combining smart contracts with real frontends and product architecture: wallet flows, transaction states, contract events, marketplaces, governance, escrow, licensing, and verifiable work.",
+      details: [
+        ["Projects", "ProofWork, NFT Marketplace, Web3 Voting/Governance, and other Solidity experiments."],
+        ["Current Learning", "Contract architecture, testing, indexing, security thinking, DeFi concepts, and production-style Web3 integration."],
+      ],
+      tags: ["dApps", "Web3", "NFT", "Governance", "Escrow"],
+      color: "#6e3bd8",
+      icon: <AccountTree fontSize="small" />,
+      watermark: <AccountTree />,
+    },
   ];
 
   return (
@@ -68,7 +252,7 @@ const ExperienceSection = () => {
 
       <Container fluid="xl">
         {/* Hero Section */}
-        <Box className="text-center mb-5">
+        <Box className="text-center mb-5 journey-heading">
           <Typography
             variant="overline"
             sx={{
@@ -115,8 +299,7 @@ const ExperienceSection = () => {
               lineHeight: 1.6,
             }}
           >
-            A narrative of academic excellence evolving into high-performance blockchain
-            engineering and decentralised systems.
+            A chronological journey from C++ foundations and web development to databases, React, MERN, Solidity, and production-style dApp building.
           </Typography>
         </Box>
 
@@ -147,12 +330,13 @@ const ExperienceSection = () => {
                 mb: 6
               }}
             >
-              A curated arsenal for building robust, scalable, and innovative solutions.
+              Technologies picked up across each stage of the journey — from programming fundamentals to full-stack and Web3 development.
             </Typography>
 
             <Box className="d-flex flex-wrap justify-content-center gap-3">
               {techStack.map((tech, idx) => (
                 <Chip
+                  className="tech-chip-animated"
                   key={idx}
                   icon={tech.icon}
                   label={tech.name}
@@ -189,7 +373,8 @@ const ExperienceSection = () => {
           <Box className="position-relative">
             {/* Vertical Connection Line */}
             <Box
-              className="d-none d-md-block"
+              // <Col md={5}
+              className="d-none d-md-block timeline-line"
               sx={{
                 position: "absolute",
                 left: "50%",
@@ -202,7 +387,7 @@ const ExperienceSection = () => {
               }}
             />
             <Box
-              className="d-md-none"
+              className="d-md-none timeline-line"
               sx={{
                 position: "absolute",
                 left: 24,
@@ -215,457 +400,144 @@ const ExperienceSection = () => {
             />
 
             <Stack spacing={{ xs: 6, md: 8 }}>
-              {/* Entry 1: Full‑Stack Foundations (Left) */}
-              <Row className="align-items-center">
-                <Col md={5} className="d-none d-md-block" />
-                <Col md={2} className="d-none d-md-flex justify-content-center">
-                  <Box
-                    sx={{
-                      width: 32,
-                      height: 32,
-                      borderRadius: "50%",
-                      bgcolor: "#ffffff",
-                      border: "4px solid #006b60",
-                      boxShadow: "0 0 20px rgba(0,107,96,0.5)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      zIndex: 10,
-                    }}
-                  >
-                    <Code sx={{ fontSize: 16, color: "#006b60" }} />
-                  </Box>
-                </Col>
-                <Col md={5}>
-                  <Paper
-                    elevation={0}
-                    className="hover-lift"
-                    sx={{
-                      p: { xs: 4, md: 5 },
-                      borderRadius: 4,
-                      bgcolor: "#ffffff",
-                      boxShadow: "0 20px 40px -10px rgba(45,51,55,0.1)",
-                      position: "relative",
-                      overflow: "hidden",
-                      ml: { xs: 6, md: 0 },
-                    }}
-                  >
-                    <Web
-                      sx={{
-                        position: "absolute",
-                        top: 16,
-                        right: 16,
-                        fontSize: 100,
-                        opacity: 0.05,
-                        transition: "opacity 0.3s",
-                        ".MuiPaper-root:hover &": { opacity: 0.1 },
-                      }}
-                    />
-                    <Typography
-                      variant="overline"
-                      fontWeight={700}
-                      color="#006b60"
-                      letterSpacing="0.1em"
-                      display="block"
-                      mb={1}
-                    >
-                      2020 – 2021
-                    </Typography>
-                    <Typography variant="h5" fontWeight={700} fontFamily="Plus Jakarta Sans, Lato, sans-serif" mb={2}>
-                      Full‑Stack Foundations
-                    </Typography>
-                    <Typography variant="body2" color="#596063" mb={3}>
-                      Mastered the core web technologies and backend architecture needed to build complete applications from scratch.
-                    </Typography>
-                    <Stack spacing={2} mb={3}>
-                      <Stack direction="row" spacing={2}>
-                        <Box
-                          sx={{
-                            width: 32,
-                            height: 32,
-                            borderRadius: 2,
-                            bgcolor: "rgba(0,107,96,0.1)",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            color: "#006b60",
-                            flexShrink: 0,
-                          }}
-                        >
-                          <Html fontSize="small" />
-                        </Box>
-                        <Box>
-                          <Typography fontWeight={700}>HTML5 & CSS3</Typography>
-                          <Typography variant="body2" color="#596063">
-                            Semantic markup, responsive design, and modern layout techniques.
-                          </Typography>
-                        </Box>
-                      </Stack>
-                      <Stack direction="row" spacing={2}>
-                        <Box
-                          sx={{
-                            width: 32,
-                            height: 32,
-                            borderRadius: 2,
-                            bgcolor: "rgba(0,107,96,0.1)",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            color: "#006b60",
-                            flexShrink: 0,
-                          }}
-                        >
-                          <Code fontSize="small" />
-                        </Box>
-                        <Box>
-                          <Typography fontWeight={700}>JavaScript (ES6+)</Typography>
-                          <Typography variant="body2" color="#596063">
-                            Async programming, closures, and functional patterns.
-                          </Typography>
-                        </Box>
-                      </Stack>
-                    </Stack>
-                    <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
-                      {["HTML", "CSS", "JavaScript", "Responsive Design"].map((tag) => (
-                        <Chip
-                          key={tag}
-                          label={tag}
-                          size="small"
-                          sx={{
-                            bgcolor: "#e3e9ec",
-                            color: "#2d3337",
-                            fontWeight: 600,
-                            fontSize: "0.7rem",
-                            borderRadius: 999,
-                            px: 1,
-                          }}
-                        />
-                      ))}
-                    </Stack>
-                  </Paper>
-                </Col>
-              </Row>
+              {journeySteps.map((step, index) => {
+                const reverse = index % 2 === 1;
 
-              {/* Entry 2: MERN Stack & Backend (Right) */}
-              <Row className="align-items-center flex-md-row-reverse">
-                <Col md={5} className="d-none d-md-block" />
-                <Col md={2} className="d-none d-md-flex justify-content-center">
-                  <Box
-                    sx={{
-                      width: 32,
-                      height: 32,
-                      borderRadius: "50%",
-                      bgcolor: "#ffffff",
-                      border: "4px solid #a53173",
-                      boxShadow: "0 0 20px rgba(165,49,115,0.5)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      zIndex: 10,
-                    }}
+                return (
+                  <Row
+                    key={step.title}
+                    className={`align-items-center timeline-row ${reverse ? "flex-md-row-reverse" : ""}`}
                   >
-                    <Storage sx={{ fontSize: 16, color: "#a53173" }} />
-                  </Box>
-                </Col>
-                <Col md={5}>
-                  <Paper
-                    elevation={0}
-                    className="hover-lift"
-                    sx={{
-                      p: { xs: 4, md: 5 },
-                      borderRadius: 4,
-                      bgcolor: "#ffffff",
-                      boxShadow: "0 20px 40px -10px rgba(45,51,55,0.1)",
-                      position: "relative",
-                      overflow: "hidden",
-                      ml: { xs: 6, md: 0 },
-                    }}
-                  >
-                    <Api
-                      sx={{
-                        position: "absolute",
-                        top: 16,
-                        left: 16,
-                        fontSize: 100,
-                        opacity: 0.05,
-                        transition: "opacity 0.3s",
-                        ".MuiPaper-root:hover &": { opacity: 0.1 },
-                      }}
-                    />
-                    <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: 1 }}>
-                      <Typography
-                        variant="overline"
-                        fontWeight={700}
-                        color="#a53173"
-                        letterSpacing="0.1em"
-                      >
-                        2021 – 2022
-                      </Typography>
-                      <Chip
-                        label="Production Ready"
-                        size="small"
+                    <Col md={5} className="d-none d-md-block" />
+
+                    <Col md={2} className="d-none d-md-flex justify-content-center">
+                      <Box
+                        className="journey-dot"
                         sx={{
-                          bgcolor: "#ffd8e7",
-                          color: "#942265",
-                          fontWeight: 700,
-                          fontSize: "0.6rem",
-                          borderRadius: 999,
-                          textTransform: "uppercase",
+                          width: 32,
+                          height: 32,
+                          borderRadius: "50%",
+                          bgcolor: "#ffffff",
+                          border: `4px solid ${step.color}`,
+                          boxShadow: `0 0 20px ${step.color}55`,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          color: step.color,
+                          zIndex: 10,
                         }}
-                      />
-                    </Stack>
-                    <Typography variant="h5" fontWeight={700} fontFamily="Plus Jakarta Sans, Lato, sans-serif" mb={2}>
-                      MERN Stack & Backend Systems
-                    </Typography>
-                    <Typography variant="body2" color="#596063" mb={3}>
-                      Built and deployed full‑stack applications with React, Node.js, Express, and MongoDB. Designed RESTful APIs and integrated authentication.
-                    </Typography>
-                    <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
-                      {["React", "Node.js", "Express", "MongoDB", "REST API"].map((tag) => (
-                        <Chip
-                          key={tag}
-                          label={tag}
-                          size="small"
-                          sx={{
-                            bgcolor: "#e3e9ec",
-                            color: "#2d3337",
-                            fontWeight: 600,
-                            fontSize: "0.7rem",
-                            borderRadius: 999,
-                            px: 1,
-                          }}
-                        />
-                      ))}
-                    </Stack>
-                  </Paper>
-                </Col>
-              </Row>
-
-              {/* Entry 3: Blockchain & Web3 (Left) */}
-              <Row className="align-items-center">
-                <Col md={5} className="d-none d-md-block" />
-                <Col md={2} className="d-none d-md-flex justify-content-center">
-                  <Box
-                    sx={{
-                      width: 32,
-                      height: 32,
-                      borderRadius: "50%",
-                      bgcolor: "#ffffff",
-                      border: "4px solid #6e3bd8",
-                      boxShadow: "0 0 20px rgba(110,59,216,0.5)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      zIndex: 10,
-                    }}
-                  >
-                    <AccountTree sx={{ fontSize: 16, color: "#6e3bd8" }} />
-                  </Box>
-                </Col>
-                <Col md={5}>
-                  <Paper
-                    elevation={0}
-                    className="hover-lift"
-                    sx={{
-                      p: { xs: 4, md: 5 },
-                      borderRadius: 4,
-                      bgcolor: "#ffffff",
-                      boxShadow: "0 20px 40px -10px rgba(45,51,55,0.1)",
-                      position: "relative",
-                      overflow: "hidden",
-                      ml: { xs: 6, md: 0 },
-                    }}
-                  >
-                    <LinkIcon
-                      sx={{
-                        position: "absolute",
-                        top: 16,
-                        right: 16,
-                        fontSize: 100,
-                        opacity: 0.05,
-                        transition: "opacity 0.3s",
-                        ".MuiPaper-root:hover &": { opacity: 0.1 },
-                      }}
-                    />
-                    <Typography
-                      variant="overline"
-                      fontWeight={700}
-                      color="#6e3bd8"
-                      letterSpacing="0.1em"
-                      display="block"
-                      mb={1}
-                    >
-                      2022 – 2023
-                    </Typography>
-                    <Typography variant="h5" fontWeight={700} fontFamily="Plus Jakarta Sans, Lato, sans-serif" mb={2}>
-                      Blockchain & Web3 Development
-                    </Typography>
-                    <Typography variant="body2" color="#596063" mb={3}>
-                      Dived into decentralized technologies: smart contracts, dApps, and Ethereum tooling.
-                    </Typography>
-                    <Stack spacing={2} mb={3}>
-                      <Stack direction="row" spacing={2}>
-                        <Box
-                          sx={{
-                            width: 32,
-                            height: 32,
-                            borderRadius: 2,
-                            bgcolor: "rgba(110,59,216,0.1)",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            color: "#6e3bd8",
-                            flexShrink: 0,
-                          }}
-                        >
-                          <LinkIcon fontSize="small" />
-                        </Box>
-                        <Box>
-                          <Typography fontWeight={700}>Smart Contracts (Solidity)</Typography>
-                          <Typography variant="body2" color="#596063">
-                            Developed and tested secure contracts for voting and token systems.
-                          </Typography>
-                        </Box>
-                      </Stack>
-                      <Stack direction="row" spacing={2}>
-                        <Box
-                          sx={{
-                            width: 32,
-                            height: 32,
-                            borderRadius: 2,
-                            bgcolor: "rgba(110,59,216,0.1)",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            color: "#6e3bd8",
-                            flexShrink: 0,
-                          }}
-                        >
-                          <GitHub fontSize="small" />
-                        </Box>
-                        <Box>
-                          <Typography fontWeight={700}>Web3.js & Ethers</Typography>
-                          <Typography variant="body2" color="#596063">
-                            Integrated blockchain functionality into frontend applications.
-                          </Typography>
-                        </Box>
-                      </Stack>
-                    </Stack>
-                    <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
-                      {["Solidity", "Ethereum", "Web3.js", "Smart Contracts"].map((tag) => (
-                        <Chip
-                          key={tag}
-                          label={tag}
-                          size="small"
-                          sx={{
-                            bgcolor: "#e3e9ec",
-                            color: "#2d3337",
-                            fontWeight: 600,
-                            fontSize: "0.7rem",
-                            borderRadius: 999,
-                            px: 1,
-                          }}
-                        />
-                      ))}
-                    </Stack>
-                  </Paper>
-                </Col>
-              </Row>
-
-              {/* Entry 4: Systems & Low‑Level (Right) */}
-              <Row className="align-items-center flex-md-row-reverse">
-                <Col md={5} className="d-none d-md-block" />
-                <Col md={2} className="d-none d-md-flex justify-content-center">
-                  <Box
-                    sx={{
-                      width: 32,
-                      height: 32,
-                      borderRadius: "50%",
-                      bgcolor: "#ffffff",
-                      border: "4px solid #2d3337",
-                      boxShadow: "0 0 20px rgba(45,51,55,0.3)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      zIndex: 10,
-                    }}
-                  >
-                    <Memory sx={{ fontSize: 16, color: "#2d3337" }} />
-                  </Box>
-                </Col>
-                <Col md={5}>
-                  <Paper
-                    elevation={0}
-                    className="hover-lift"
-                    sx={{
-                      p: { xs: 4, md: 5 },
-                      borderRadius: 4,
-                      bgcolor: "#ffffff",
-                      boxShadow: "0 20px 40px -10px rgba(45,51,55,0.1)",
-                      position: "relative",
-                      overflow: "hidden",
-                      ml: { xs: 6, md: 0 },
-                    }}
-                  >
-                    <Memory
-                      sx={{
-                        position: "absolute",
-                        top: 16,
-                        left: 16,
-                        fontSize: 100,
-                        opacity: 0.05,
-                        transition: "opacity 0.3s",
-                        ".MuiPaper-root:hover &": { opacity: 0.1 },
-                      }}
-                    />
-                    <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: 1 }}>
-                      <Typography
-                        variant="overline"
-                        fontWeight={700}
-                        color="#2d3337"
-                        letterSpacing="0.1em"
                       >
-                        2023 – Present
-                      </Typography>
-                      <Chip
-                        label="Deep Dive"
-                        size="small"
+                        {step.icon}
+                      </Box>
+                    </Col>
+
+                    <Col md={5}>
+                      <Paper
+                        elevation={0}
+                        className={`journey-card ${
+                          index % 2 === 0
+                            ? 'journey-card-left'
+                            : 'journey-card-right'
+                        }`}
                         sx={{
-                          bgcolor: "#e3e9ec",
-                          color: "#2d3337",
-                          fontWeight: 700,
-                          fontSize: "0.6rem",
-                          borderRadius: 999,
-                          textTransform: "uppercase",
+                          p: { xs: 4, md: 5 },
+                          borderRadius: 4,
+                          bgcolor: "#ffffff",
+                          boxShadow: "0 20px 40px -10px rgba(45,51,55,0.1)",
+                          position: "relative",
+                          overflow: "hidden",
+                          ml: { xs: 6, md: 0 },
                         }}
-                      />
-                    </Stack>
-                    <Typography variant="h5" fontWeight={700} fontFamily="Plus Jakarta Sans, Lato, sans-serif" mb={2}>
-                      Systems Programming & Performance
-                    </Typography>
-                    <Typography variant="body2" color="#596063" mb={3}>
-                      Exploring lower‑level concepts for performance‑critical applications and deeper understanding of computing.
-                    </Typography>
-                    <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
-                      {["C++", "Assembly", "Memory Management", "Algorithms"].map((tag) => (
-                        <Chip
-                          key={tag}
-                          label={tag}
-                          size="small"
+                      >
+                        <Box
                           sx={{
-                            bgcolor: "#e3e9ec",
-                            color: "#2d3337",
-                            fontWeight: 600,
-                            fontSize: "0.7rem",
-                            borderRadius: 999,
-                            px: 1,
+                            position: "absolute",
+                            top: 16,
+                            [reverse ? "left" : "right"]: 16,
+                            fontSize: 100,
+                            opacity: 0.05,
+                            color: step.color,
+                            "& svg": { fontSize: "inherit" },
                           }}
-                        />
-                      ))}
-                    </Stack>
-                  </Paper>
-                </Col>
-              </Row>
+                        >
+                          {step.watermark}
+                        </Box>
+
+                        <Typography
+                          variant="overline"
+                          fontWeight={700}
+                          color={step.color}
+                          letterSpacing="0.1em"
+                          display="block"
+                          mb={1}
+                        >
+                          {step.stage}
+                        </Typography>
+
+                        <Typography
+                          variant="h5"
+                          fontWeight={700}
+                          fontFamily="Plus Jakarta Sans, Lato, sans-serif"
+                          mb={2}
+                        >
+                          {step.title}
+                        </Typography>
+
+                        <Typography variant="body2" color="#596063" mb={3} sx={{ lineHeight: 1.7 }}>
+                          {step.description}
+                        </Typography>
+
+                        <Stack spacing={2} mb={3}>
+                          {step.details.map(([heading, body]) => (
+                            <Stack direction="row" spacing={2} key={heading}>
+                              <Box
+                                sx={{
+                                  width: 32,
+                                  height: 32,
+                                  borderRadius: 2,
+                                  bgcolor: `${step.color}18`,
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  color: step.color,
+                                  flexShrink: 0,
+                                }}
+                              >
+                                {step.icon}
+                              </Box>
+
+                              <Box>
+                                <Typography fontWeight={700}>{heading}</Typography>
+                                <Typography variant="body2" color="#596063">
+                                  {body}
+                                </Typography>
+                              </Box>
+                            </Stack>
+                          ))}
+                        </Stack>
+
+                        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
+                          {step.tags.map((tag) => (
+                            <Chip
+                              key={tag}
+                              label={tag}
+                              size="small"
+                              sx={{
+                                bgcolor: "#e3e9ec",
+                                color: "#2d3337",
+                                fontWeight: 600,
+                                fontSize: "0.7rem",
+                                borderRadius: 999,
+                                px: 1,
+                              }}
+                            />
+                          ))}
+                        </Stack>
+                      </Paper>
+                    </Col>
+                  </Row>
+                );
+              })}
             </Stack>
           </Box>
         </Box>
@@ -677,6 +549,7 @@ const ExperienceSection = () => {
             <Col lg={8}>
               <Paper
                 elevation={0}
+                className="experience-bento reveal-on-scroll"
                 sx={{
                   p: 5,
                   height: "100%",
@@ -694,6 +567,7 @@ const ExperienceSection = () => {
               >
                 <Box
                   component="img"
+                  className="experience-image"
                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFCeIw0x_uM09BwwBA3uHL3H0bN0zr9uCdWfrIoQQhz6GWXPeQhwDZogS5QE7KA4Ly8Mh3lbV_dLcUKa5AxKGMdbjKyy_uDr7yG5z2aNqrdFF_fBPPjWeeF5NDmQr_7NJp3XLyPf8IF3oyrCH_HO1mjK8Wewv2p0REQjFEYqIRDXCszOniB7wGTb3yLLrvcsgXQaYEtw7hp49NIFnkK6WTZy2VwYzW7tHhQ30dXWAM_30redNeV7D0RpLGJMPlqpNmG1quwnAZfR4"
                   alt="Solidity code"
                   sx={{
@@ -711,20 +585,20 @@ const ExperienceSection = () => {
                     Technical Deep Dive
                   </Typography>
                   <Typography variant="h3" fontWeight={800} fontFamily="Plus Jakarta Sans, Lato, sans-serif" mb={2}>
-                    Secure Smart Contract Architecture
+                    ProofWork & Production-Style Web3
                   </Typography>
                   <Typography variant="body1" sx={{ opacity: 0.9, maxWidth: "36rem" }}>
-                    Building robust protocols that prioritize security without sacrificing gas efficiency.
+                    Exploring licensing, escrow, milestones, verification, indexing, and frontend-to-contract architecture in a larger Web3 product.
                   </Typography>
                 </Box>
               </Paper>
             </Col>
 
-            {/* Audited Logic Card */}
+            {/* Tested Contract Logic Card */}
             <Col lg={4}>
               <Paper
                 elevation={0}
-                className="hover-scale"
+                className="experience-bento reveal-on-scroll"
                 sx={{
                   p: 4,
                   height: "100%",
@@ -756,10 +630,10 @@ const ExperienceSection = () => {
                   <Verified sx={{ fontSize: 40, color: "#a53173" }} />
                 </Box>
                 <Typography variant="h5" fontWeight={700} fontFamily="Plus Jakarta Sans, Lato, sans-serif" gutterBottom>
-                  Audited Logic
+                  Tested Contract Logic
                 </Typography>
                 <Typography variant="body2" color="#596063">
-                  Zero critical vulnerabilities across all deployed internship modules.
+                  Writing and expanding contract tests around important invariants, permissions, and marketplace workflows.
                 </Typography>
               </Paper>
             </Col>
@@ -768,6 +642,7 @@ const ExperienceSection = () => {
             <Col md={6} lg={4}>
               <Paper
                 elevation={0}
+                className="experience-bento reveal-on-scroll"
                 sx={{
                   p: 4,
                   height: "100%",
@@ -786,16 +661,17 @@ const ExperienceSection = () => {
                     Impact Driven
                   </Typography>
                   <Typography variant="body2" color="#596063">
-                    Focusing on real-world utility in decentralized finance and governance.
+                    Focusing on real-world utility in marketplaces, governance, ownership, verification, and decentralized coordination.
                   </Typography>
                 </Box>
               </Paper>
             </Col>
 
-            {/* Academic Integrity Card */}
+            {/* Academic + Practical Growth Card */}
             <Col md={6} lg={8}>
               <Paper
                 elevation={0}
+                className="experience-bento reveal-on-scroll"
                 sx={{
                   p: 4,
                   height: "100%",
@@ -825,11 +701,10 @@ const ExperienceSection = () => {
                   </Col>
                   <Col md={7}>
                     <Typography variant="h5" fontWeight={800} fontFamily="Plus Jakarta Sans, Lato, sans-serif" mb={2}>
-                      Academic Integrity
+                      Academic + Practical Growth
                     </Typography>
                     <Typography variant="body1" sx={{ color: "#596063", lineHeight: 1.6 }}>
-                      Top 5% of class in Systems Programming and Network Security. Continuously pushing
-                      boundaries of theoretical CS.
+                      Continuing to strengthen core computer science through operating systems, networking, security, databases, competitive programming, and hands-on project work.
                     </Typography>
                   </Col>
                 </Row>

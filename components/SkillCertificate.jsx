@@ -10,7 +10,7 @@ import {
   CardContent,
   CardMedia,
   CardActions,
-  Button,
+  // Button,
 } from "@mui/material";
 import {
   Web,
@@ -188,7 +188,7 @@ const SkillsCertificatesPage = () => {
                       AI & Intelligence
                     </Typography>
                     <Typography variant="body2" sx={{ color: "#596063", lineHeight: 1.6 }}>
-                      Implementing Generative AI and intelligent Chatbot ecosystems for next-gen automation.
+                      Exploring AI-assisted products, verification workflows, content tools, and multimodal application ideas.
                     </Typography>
                   </div>
                   <div className="mt-4">
@@ -283,7 +283,7 @@ const SkillsCertificatesPage = () => {
                       Building decentralized applications and smart contracts on Ethereum.
                     </Typography>
                     <div className="d-flex flex-wrap gap-2">
-                      {["Solidity", "Ethereum", "Web3.js"].map((tech) => (
+                      {["Solidity", "Hardhat", "ethers.js"].map((tech) => (
                         <Chip
                           key={tech}
                           label={tech}
@@ -355,32 +355,48 @@ const SkillsCertificatesPage = () => {
           <div>
             <div className="text-center mx-auto mb-5" style={{ maxWidth: "42rem" }}>
               <Typography variant="h3" className="fw-bold mb-3" sx={{ letterSpacing: "-0.02em" }}>
-                Verified Credentials
+                Experience & Recognition
               </Typography>
               <Typography variant="body1" sx={{ color: "#596063" }}>
-                Trust is earned through continuous learning and industry-recognized certifications.
+                Selected internship experience, technical learning, competitions, and recognition from my development journey.
               </Typography>
             </div>
 
             <Row className="g-4">
               {[
                 {
-                  title: "Advanced Full Stack Web Development",
-                  issuer: "Coursera • Issued 2023",
-                  image:
-                    "https://lh3.googleusercontent.com/aida-public/AB6AXuDhRcOqXoAx1jGpFSrEfFOJcjxUFlDOPUT27gI_JMoeZtU41Y-v8oPagTqePwnST2cGtn_hrxn6zo_-TXgYk4Qi__baQBvlRlYHGfhJI6m5vQK6g9qANqMLsfmBPi6CSuINFIFwCjShcfOWLhdhscvHnTXPS1Tjs7nOPDsx--W_Obs_UOsj9MeIDQfk0DfKa0wjMfzjLOBtGedbB-y49bsGoUt-D-GungWgt43h8l3y0EK669aSO60xxD6xNJ0XVSCMSrkF0tW7fw0",
+                  title: "Full-Stack Development Internship — CodeAlpha",
+                  issuer: "CodeAlpha • MERN / Full-Stack Experience",
+                  image: "/codeAlpha_full_cert.jpg",
                   icon: <Code />,
                 },
                 {
-                  title: "Blockchain & Solidity Mastery",
-                  issuer: "Udemy Professional • Issued 2023",
-                  image:
-                    "https://lh3.googleusercontent.com/aida-public/AB6AXuA6eRQO0RvZ33pLKUFQyj-CZ7flzld3qxI4WvS505X3_i12FpRxUGMLZiTNM2_fEJ__DYPurNtzuMVLNQiQMmGYX7yWO-79l8rNOJtQzoXN9Bt2gaQtHmqzHTBWHXnSh0v6ofyE0HFMs26Yxmu8IQchr9HLGlg_yto5im_ULguIBvlb62fhFEOXgxXz5DaivTverD5XyRORXmyHA_-TLDX5JWmOKmJJUKl85PpKZEBMMUfUA1QpT3DrjNcaSLGF4P1g5bQJzQkV2vU",
+                  title: "Solidity Development Internship — CodeAlpha",
+                  issuer: "CodeAlpha • Smart Contract Practice",
+                  image: "/blockchiain_codeAlpha_cert.jpg",
                   icon: <Hub />,
                 },
                 {
-                  title: "Generative AI Engineering",
-                  issuer: "DeepLearning.AI • Issued 2024",
+                  title: "Blockchain Development Certificate",
+                  issuer: "Blockchain • Smart Contracts / Web3 Learning",
+                  image: "/blockchain_cert.jpg",
+                  icon: <Hub />,
+                },
+                {
+                  title: "Backend Development Certificate",
+                  issuer: "Backend Development • APIs / Server-Side Work",
+                  image: "/backend_cert.jpg",
+                  icon: <StorageIcon />,
+                },
+                {
+                  title: "Full-Stack Development Internship — DevelopersHub",
+                  issuer: "DevelopersHub • Full-Stack Development Experience",
+                  image: "/developerhub_full_cert.jpg",
+                  icon: <Code />,
+                },
+                {
+                  title: "Runner-Up — NamalTech Expo 2025",
+                  issuer: "Line Following Robot • Team Achievement",
                   image:
                     "https://lh3.googleusercontent.com/aida-public/AB6AXuCsEs38Ux0tjFTzrg4EA6AAk8oY1xJF7_Vu6ysHUhPvXygxbJcaIGCAIDPod3SKYfmZxA2R-9PlUTweoD3PNA4L0Si4A7wO13j91Ci7Tx9kfT4wWG1jsFe67_pykZIeTsw24zc9QiUowtRu-L7Oz8UQnwXUhyu_68WjLOGIoRat1F0d9u6GRv8nQeC9l-6Q-4tw98e3AeX1MMM9ukCcPyJ1tSoeeXrFUPgy5utzvxdGPO9rluqjUQ6VelZadKcv7mpSEejuzj2W08g",
                   icon: <Memory />,
@@ -419,7 +435,7 @@ const SkillsCertificatesPage = () => {
                         className="text-decoration-none p-0 d-flex align-items-center gap-2"
                         style={{ color: "#6e3bd8", fontWeight: 700 }}
                       >
-                        View Credential
+                        View Details
                         <ArrowRightAlt />
                       </BsButton>
                     </CardActions>

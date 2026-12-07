@@ -170,11 +170,6 @@
 // };
 
 
-// components/CustomCursor.jsx
-import { useEffect, useRef, useState } from 'react';
-import { Box } from '@mui/material';
-import '../Css/customCursor.css'
-
 // CustomCursor.jsx
 
 // export const CustomCursor = () => {
@@ -204,6 +199,13 @@ import '../Css/customCursor.css'
 //   );
 // };
 
+
+// components/CustomCursor.jsx
+import { useEffect, useRef, useState } from 'react';
+import { Box } from '@mui/material';
+import '../Css/customCursor.css'
+
+
 export const CustomCursor = () => {
   const cursorDotRef = useRef(null);
   const cursorRingRef = useRef(null);   // Trailing gradient ring
@@ -214,7 +216,7 @@ export const CustomCursor = () => {
   const [isHovered, setIsHovered] = useState(false);
   const [hoveredRect, setHoveredRect] = useState(null);
   const [isClicked, setIsClicked] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: -100, y: -100 });
+
 
   useEffect(() => {
     // Hide default cursor globally
@@ -247,7 +249,7 @@ export const CustomCursor = () => {
 
     const onMouseMove = (e) => {
       const { clientX, clientY } = e;
-      setMousePos({ x: clientX, y: clientY });
+
 
       // console.log('rfid not working');
       if (rafId.current) cancelAnimationFrame(rafId.current);
