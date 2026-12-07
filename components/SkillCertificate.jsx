@@ -25,6 +25,7 @@ import {
   Memory,
   IntegrationInstructions,
 } from "@mui/icons-material";
+import { imagePreviewProps } from "./imagePreviewProps";
 
 const SkillsCertificatesPage = () => {
   return (
@@ -416,6 +417,7 @@ const SkillsCertificatesPage = () => {
                       height="180"
                       image={cert.image}
                       alt={cert.title}
+                      {...imagePreviewProps}
                       sx={{ objectFit: "cover" }}
                     />
                     <CardContent className="p-4">

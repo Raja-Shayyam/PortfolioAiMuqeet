@@ -18,6 +18,7 @@ import {
   SmartToy,
 } from "@mui/icons-material";
 import { Header } from "./Header";
+import { imagePreviewProps } from "./imagePreviewProps";
 
 const AboutSection = () => {
   return (<>
@@ -149,6 +150,7 @@ const AboutSection = () => {
                     <Avatar
                       src="/aboutMypic.png"
                       alt="Raja Muqeet"
+                      slotProps={{ img: imagePreviewProps }}
                       sx={{
                         width: 120,
                         height: 120,
